@@ -117,7 +117,7 @@ export function Hero({ locale, onSelectProduct }: HeroProps) {
               className="absolute inset-4 rounded-full border border-[#CFA658]/25 bg-gradient-to-br from-[#CFA658]/10 via-transparent to-[#C85A42]/10"
             />
 
-            {/* Rotating curved typography with even circumference spacing (pathLength=1000) */}
+            {/* Rotating curved typography evenly distributed along the full 2πr ≈ 1357px circle */}
             <svg
               viewBox="0 0 500 500"
               aria-hidden="true"
@@ -126,20 +126,24 @@ export function Hero({ locale, onSelectProduct }: HeroProps) {
               <defs>
                 <path
                   id="heroCirclePath"
-                  pathLength="1000"
                   d="M 250, 250 m -216, 0 a 216,216 0 1,1 432,0 a 216,216 0 1,1 -432,0"
                 />
               </defs>
               <text
                 fill="#DFBA71"
-                fillOpacity="0.82"
-                fontSize="13.5"
+                fillOpacity="0.85"
+                fontSize="14.5"
                 fontWeight="600"
-                letterSpacing="4.6"
+                letterSpacing="5.2"
                 style={{ fontFamily: 'var(--font-sans)' }}
               >
-                <textPath href="#heroCirclePath" textLength="970" lengthAdjust="spacing">
-                  {t.hero.ringText.repeat(2).trim()}
+                <textPath href="#heroCirclePath" textLength="1352" lengthAdjust="spacing">
+                  {locale === 'pt'
+                    ? 'HAPPY BOX BY MARTHA • FESTA NA CAIXA • PHILADELPHIA • '
+                    : 'HAPPY BOX BY MARTHA • PARTY IN A BOX • PHILADELPHIA • '}
+                  {locale === 'pt'
+                    ? 'HAPPY BOX BY MARTHA • FESTA NA CAIXA • PHILADELPHIA • '
+                    : 'HAPPY BOX BY MARTHA • PARTY IN A BOX • PHILADELPHIA • '}
                 </textPath>
               </text>
             </svg>
@@ -192,9 +196,9 @@ export function Hero({ locale, onSelectProduct }: HeroProps) {
             <span className="font-serif text-[26px] font-medium leading-tight text-[#FAF6F0] sm:text-[28px]">
               {slide.title[locale]}
             </span>
-            <span className="mt-1 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#DFBA71]">
-              <span className="sm:hidden">{slide.priceTag[locale]} ·</span>
-              <span>{t.hero.inspectHint}</span>
+            <span className="mt-1 flex flex-col items-center gap-0.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#DFBA71] sm:flex-row sm:gap-2">
+              <span className="sm:hidden text-[#FAF6F0]/80">{slide.priceTag[locale]}</span>
+              <span className="whitespace-nowrap">{t.hero.inspectHint}</span>
             </span>
           </button>
 

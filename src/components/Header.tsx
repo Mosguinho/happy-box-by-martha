@@ -34,27 +34,29 @@ export function Header({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Scrollspy so active nav link updates accurately as user scrolls
+  // Deterministic scrollspy independent of section height (handles tall grids like #portfolio)
   useEffect(() => {
-    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
-      (el): el is HTMLElement => el !== null
-    );
-    if (!elements.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+    const updateActive = () => {
+      const marker = window.innerHeight * 0.36;
+      let current = 'inicio';
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= marker) {
+          current = id;
         }
-      },
-      { rootMargin: '-32% 0px -48% 0px', threshold: [0.1, 0.35, 0.6] }
-    );
+      }
+      setActiveSection(current);
+    };
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    updateActive();
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('resize', updateActive, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('resize', updateActive);
+    };
   }, []);
 
   useEffect(() => {
