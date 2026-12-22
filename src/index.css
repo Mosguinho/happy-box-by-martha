@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-obsidian: #0e0c0a;
+  --color-obsidian-soft: #141210;
+  --color-obsidian-card: #171411;
+  --color-gold: #cfa658;
+  --color-gold-bright: #dfba71;
+  --color-gold-deep: #a47e36;
+  --color-ivory: #faf6f0;
+  --color-ivory-warm: #f3e9df;
+  --color-blush-mist: #f4ece4;
+  --color-ink: #181411;
+  --color-ink-muted: #5a5149;
+  --color-dark-muted: #c7beb4;
+  --color-terracotta: #c85a42;
+  --color-terracotta-accessible: #a8422e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #0e0c0a;
+    color: #faf6f0;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid #cfa658;
+    outline-offset: 3px;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slow-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 34s linear infinite;
+}
+
+.animate-slow-spin-reverse {
+  animation: slow-spin-reverse 42s linear infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 52s linear infinite;
+}
+
+.paused-animation {
+  animation-play-state: paused !important;
+}
+
+/* Custom brush-edge divider inspired by editorial dark-to-light transitions */
+.edge-torn-top {
+  clip-path: polygon(
+    0% 100%,
+    0% 34%,
+    3% 24%,
+    7% 38%,
+    11% 18%,
+    16% 32%,
+    21% 14%,
+    27% 30%,
+    32% 16%,
+    38% 28%,
+    44% 10%,
+    50% 24%,
+    56% 12%,
+    62% 28%,
+    68% 15%,
+    74% 30%,
+    80% 14%,
+    86% 29%,
+    91% 18%,
+    96% 34%,
+    100% 22%,
+    100% 100%
+  );
+}
+
+/* Hide scrollbars cleanly for horizontal snap strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-slow-spin,
+  .animate-slow-spin-reverse,
+  .animate-marquee,
+  .animate-marquee-slow {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
